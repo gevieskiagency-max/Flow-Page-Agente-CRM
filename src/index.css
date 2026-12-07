@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #030305;
+    color: #fafafa;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #030305;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural grid + vignette */
+.bg-architectural-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+/* Deep volumetric orange atmosphere */
+.hero-volumetric-glow {
+  background:
+    radial-gradient(ellipse 56% 42% at 50% 42%, rgba(251, 146, 60, 0.34) 0%, rgba(249, 115, 22, 0.16) 36%, rgba(194, 65, 12, 0.05) 62%, rgba(3, 3, 5, 0) 82%),
+    radial-gradient(ellipse 35% 24% at 50% 56%, rgba(254, 215, 170, 0.16) 0%, rgba(249, 115, 22, 0) 70%);
+}
+
+.section-orange-bloom {
+  background: radial-gradient(
+    ellipse 62% 52% at 50% 50%,
+    rgba(249, 115, 22, 0.22) 0%,
+    rgba(234, 88, 12, 0.09) 42%,
+    rgba(3, 3, 5, 0) 76%
+  );
+}
+
+.stage-floor-glow {
+  background: radial-gradient(
+    ellipse 65% 100% at 50% 0%,
+    rgba(251, 146, 60, 0.28) 0%,
+    rgba(249, 115, 22, 0.08) 46%,
+    rgba(3, 3, 5, 0) 80%
+  );
+}
+
+/* Jewel-bevel primary CTA finish */
+.btn-premium-orange {
+  background: linear-gradient(135deg, #ffb46e 0%, #f97316 48%, #ea580c 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 2px rgba(124, 45, 18, 0.45),
+    0 12px 38px -6px rgba(249, 115, 22, 0.52),
+    0 0 0 1px rgba(251, 146, 60, 0.45);
+}
+
+.btn-premium-orange:hover {
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.7),
+    inset 0 -1px 2px rgba(124, 45, 18, 0.45),
+    0 18px 46px -4px rgba(249, 115, 22, 0.68),
+    0 0 0 1px rgba(253, 186, 116, 0.75);
+}
+
+.btn-premium-glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.025) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.btn-premium-glass:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.04) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(251, 146, 60, 0.35),
+    0 12px 32px rgba(249, 115, 22, 0.14);
+}
+
+@keyframes floatSmooth {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes floatSmoothAlt {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes arcPulse {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.025);
+  }
+}
+
+@keyframes borderGlow {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-float-smooth {
+  animation: floatSmooth 6.2s ease-in-out infinite;
+}
+
+.animate-float-alt {
+  animation: floatSmoothAlt 7.4s ease-in-out 0.9s infinite;
+}
+
+.animate-arc-pulse {
+  animation: arcPulse 6.5s ease-in-out infinite;
+}
+
+.featured-border-glow {
+  animation: borderGlow 4s ease-in-out infinite;
+}
+
+/* Desktop 3D stage perspective */
+.stage-3d {
+  perspective: 1800px;
+}
+
+@media (min-width: 1024px) {
+  .wing-left-3d {
+    transform: rotateY(18deg) rotateX(5deg) rotateZ(-1.5deg);
+    transform-style: preserve-3d;
+  }
+  .wing-right-3d {
+    transform: rotateY(-18deg) rotateX(5deg) rotateZ(1.5deg);
+    transform-style: preserve-3d;
+  }
+  .crm-stage-tilt {
+    transform: rotateX(6deg);
+    transform-style: preserve-3d;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-smooth,
+  .animate-float-alt,
+  .animate-arc-pulse,
+  .featured-border-glow {
+    animation: none;
+  }
+  .wing-left-3d,
+  .wing-right-3d,
+  .crm-stage-tilt {
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
